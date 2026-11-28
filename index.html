@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d20">
+  <title>NEXUS — Explora. Aprende. Expande.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="space-bg" aria-hidden="true">
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+    <div class="stars"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEXUS inicio">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">NEXUS</span>
+    </a>
+    <div class="topbar-tag"><span class="live-dot"></span> UNIVERSO DE CONOCIMIENTO</div>
+    <button class="icon-button" id="resetProgress" title="Reiniciar progreso de demostración" aria-label="Reiniciar progreso">↻</button>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <p class="eyebrow">TU PRÓXIMO DESCUBRIMIENTO TE ESPERA</p>
+      <h1>El conocimiento<br><span>no tiene límites.</span></h1>
+      <p class="hero-copy">No elijas qué aprender. Deja que el universo te sorprenda.</p>
+
+      <section class="discovery-panel glass">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DESCUBRIMIENTO ALEATORIO</p>
+            <h2 id="rouletteStatus">¿Qué vas a descubrir hoy?</h2>
+          </div>
+          <span class="orbit-icon" aria-hidden="true">✧</span>
+        </div>
+
+        <div class="roulette-window" aria-live="polite">
+          <div class="roulette-glow"></div>
+          <div class="roulette-topic" id="rouletteTopic">La paradoja de Fermi</div>
+          <div class="roulette-hint" id="rouletteHint">Un universo de posibilidades. Una nueva pregunta.</div>
+        </div>
+
+        <div class="roulette-actions">
+          <button class="primary-button" id="spinButton"><span>✦</span> INICIAR DESCUBRIMIENTO</button>
+          <button class="secondary-button" id="stopButton" disabled>DETENER</button>
+        </div>
+        <p class="microcopy">La selección es sorpresa: no hay filtros ni categorías para elegir.</p>
+      </section>
+
+      <section class="result-card glass hidden" id="resultCard">
+        <div class="result-topline"><span class="result-kicker">TU NUEVO DESCUBRIMIENTO</span><span class="result-chip">TEMA SELECCIONADO</span></div>
+        <h2 id="resultTitle">La paradoja de Fermi</h2>
+        <p id="resultDescription"></p>
+        <div class="result-meta"><span id="resultCategory"></span><span id="resultLevel"></span></div>
+        <div class="result-actions">
+          <button class="primary-button compact" id="learnButton">EXPLORAR TEMA <span>↗</span></button>
+          <button class="text-button" id="saveButton">＋ Guardar para después</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="side-column">
+      <section class="progress-panel glass">
+        <div class="section-heading">
+          <div><p class="eyebrow">TU MAPA INTELECTUAL</p><h2>Telaraña de conocimiento</h2></div>
+          <span class="small-orbit">✧</span>
+        </div>
+        <p class="side-copy">Cada tema que aprendas abrirá nuevas ramas y conexiones en tu universo.</p>
+        <div class="web-wrap">
+          <svg id="knowledgeWeb" viewBox="0 0 320 300" role="img" aria-label="Mapa de conocimiento inicial">
+            <g class="web-grid">
+              <polygon points="160,24 238,69 238,159 160,204 82,159 82,69"></polygon>
+              <polygon points="160,54 212,84 212,144 160,174 108,144 108,84"></polygon>
+              <polygon points="160,84 186,99 186,129 160,144 134,129 134,99"></polygon>
+              <path d="M160 24V204 M82 69L238 159 M238 69L82 159"></path>
+            </g>
+            <g id="webAxes"></g>
+            <polygon id="webShape" points="160,114 160,114 160,114 160,114 160,114 160,114" class="web-shape"></polygon>
+            <g id="webPoints"></g>
+            <circle cx="160" cy="114" r="4" class="web-center"></circle>
+          </svg>
+          <div class="web-labels"><span>Ciencia</span><span>Historia</span><span>Tecnología</span><span>Psicología</span><span>Matemáticas</span><span>Sociedad</span></div>
+        </div>
+        <div class="progress-legend"><span><i class="legend-dot"></i> Conocimientos aprendidos</span><strong id="learnedCount">0</strong></div>
+        <p class="microcopy left">La telaraña crecerá a medida que completes investigaciones.</p>
+      </section>
+
+      <section class="stats-row">
+        <div class="stat-card glass"><span class="stat-icon">✦</span><strong id="discoveredCount">0</strong><span>Descubiertos</span></div>
+        <div class="stat-card glass"><span class="stat-icon">⌁</span><strong id="savedCount">0</strong><span>Por estudiar</span></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer><span>NEXUS</span><span>EXPLORA · APRENDE · EXPANDE</span><span>VERSIÓN INICIAL 0.1</span></footer>
+
+  <dialog id="learnDialog" class="learn-dialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button>
+    <p class="eyebrow">CENTRO DE INVESTIGACIÓN · VISTA PREVIA</p>
+    <h2 id="dialogTitle">Tema</h2>
+    <p class="dialog-intro" id="dialogIntro"></p>
+    <div class="research-note">
+      <h3>Ruta de investigación</h3>
+      <ol>
+        <li>Contexto y origen del tema.</li>
+        <li>Conceptos y fundamentos esenciales.</li>
+        <li>Descubrimientos, evidencias y ejemplos.</li>
+        <li>Debates, límites y preguntas abiertas.</li>
+        <li>Fuentes confiables para profundizar.</li>
+      </ol>
+      <p class="microcopy left">Esta es una estructura de demostración. El centro de investigación completo se desarrollará en una siguiente fase.</p>
+    </div>
+    <button class="primary-button full" id="markLearned">MARCAR COMO APRENDIDO <span>✓</span></button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
